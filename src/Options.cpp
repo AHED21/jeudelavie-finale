@@ -1,9 +1,7 @@
-#include "jdv/Options.hpp"
+#include "Options.hpp"
 
 #include <sstream>
 #include <stdexcept>
-
-namespace jdv {
 
 namespace {
 // Convertit un texte en nombre entier, avec un message clair si ce n'est pas un nombre.
@@ -82,6 +80,4 @@ std::string Options::aide() {
            "  --verifier ATTENDU    compare la grille apres N iterations au fichier ATTENDU\n"
            "  --aide                affiche cette aide\n"
            "Mode graphique : Haut/Bas = vitesse, Espace = pause, Echap = quitter.\n";
-}
-
 }

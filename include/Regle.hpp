@@ -1,7 +1,5 @@
 #pragma once
 
-namespace jdv {
-
 // Règle d'évolution : hiérarchie indépendante de celle des états.
 // Pour ajouter une variante, on dérive cette classe sans modifier le reste.
 class Regle {
@@ -18,5 +16,3 @@ public:
     bool survit(int voisinsVivants) const override { return voisinsVivants == 2 || voisinsVivants == 3; }
     bool nait(int voisinsVivants) const override { return voisinsVivants == 3; }
 };
-
-}

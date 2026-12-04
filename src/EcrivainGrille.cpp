@@ -1,9 +1,7 @@
-#include "jdv/EcrivainGrille.hpp"
+#include "EcrivainGrille.hpp"
 
 #include <fstream>
 #include <stdexcept>
-
-namespace jdv {
 
 void EcrivainGrille::ecrire(std::ostream& flux, const Grille& grille) const {
     flux << grille.lignes() << ' ' << grille.colonnes() << '\n';
@@ -22,6 +20,4 @@ void EcrivainGrille::ecrireFichier(const std::filesystem::path& chemin, const Gr
     ecrire(flux, grille);
     flux.flush();
     if (!flux) throw std::runtime_error("erreur d'ecriture : " + chemin.string());
-}
-
 }

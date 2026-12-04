@@ -1,8 +1,6 @@
 #pragma once
 
-#include "jdv/EtatCellule.hpp"
-
-namespace jdv {
+#include "EtatCellule.hpp"
 
 // Une cellule évolue en deux temps, pour que toutes les cellules d'une
 // génération soient calculées à partir du même état de la grille.
@@ -22,5 +20,3 @@ private:
     const EtatCellule* etat_;     // non possédé (instances partagées)
     const EtatCellule* prochain_;
 };
-
-}

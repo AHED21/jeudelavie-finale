@@ -1,7 +1,5 @@
 #pragma once
 
-namespace jdv {
-
 class Regle;
 
 // État d'une cellule. Les états ne portent aucune donnée : une seule instance
@@ -37,5 +35,3 @@ public:
 private:
     EtatMort() = default;
 };
-
-}

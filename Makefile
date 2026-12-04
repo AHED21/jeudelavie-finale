@@ -18,11 +18,11 @@ all: jeu_de_la_vie
 jeu_de_la_vie: main.cpp $(COEUR) $(GRAPHIQUE)
 	$(CXX) $(CXXFLAGS) main.cpp $(COEUR) $(GRAPHIQUE) -o jeu_de_la_vie $(SFML)
 
-tests_jdv: tests/tests.cpp $(COEUR)
-	$(CXX) $(CXXFLAGS) tests/tests.cpp $(COEUR) -o tests_jdv
+tests_jeu: tests/tests.cpp $(COEUR)
+	$(CXX) $(CXXFLAGS) tests/tests.cpp $(COEUR) -o tests_jeu
 
-test: tests_jdv
-	./tests_jdv
+test: tests_jeu
+	./tests_jeu
 
 clean:
-	rm -f jeu_de_la_vie tests_jdv
+	rm -f jeu_de_la_vie tests_jeu

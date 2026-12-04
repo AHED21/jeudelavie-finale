@@ -1,9 +1,7 @@
-#include "jdv/Jeu.hpp"
+#include "Jeu.hpp"
 
 #include <stdexcept>
 #include <utility>
-
-namespace jdv {
 
 Jeu::Jeu(Grille grille, std::unique_ptr<Regle> regle)
     : grille_(std::move(grille)), regle_(std::move(regle)) {
@@ -18,6 +16,4 @@ bool Jeu::avancer() {
     }
     ++iteration_;
     return true;
-}
-
 }

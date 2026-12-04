@@ -3,9 +3,7 @@
 #include <SFML/Graphics.hpp>
 #include <vector>
 
-#include "jdv/Grille.hpp"
-
-namespace jdv {
+#include "Grille.hpp"
 
 // Dessine une grille : un carre blanc par cellule vivante.
 // Une cellule mesure 1 x 1 unite ; la mise a l'echelle est faite par la vue de la fenetre.
@@ -19,5 +17,3 @@ private:
 
     std::vector<sf::RectangleShape> carres_;
 };
-
-}

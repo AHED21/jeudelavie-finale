@@ -1,10 +1,8 @@
-#include "jdv/LecteurGrille.hpp"
+#include "LecteurGrille.hpp"
 
 #include <fstream>
 #include <sstream>
 #include <string>
-
-namespace jdv {
 
 namespace {
 // Lit la prochaine ligne non vide et la decoupe en mots.
@@ -68,6 +66,4 @@ Grille LecteurGrille::lireFichier(const std::filesystem::path& chemin) const {
     std::ifstream flux(chemin);
     if (!flux) throw std::runtime_error("impossible d'ouvrir : " + chemin.string());
     return lire(flux);
-}
-
 }

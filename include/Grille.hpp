@@ -3,9 +3,7 @@
 #include <cstddef>
 #include <vector>
 
-#include "jdv/Cellule.hpp"
-
-namespace jdv {
+#include "Cellule.hpp"
 
 // Grille rectangulaire à bords fermés : hors de la grille, il n'y a pas de voisin.
 // Les cellules sont stockées ligne par ligne dans un tableau contigu.
@@ -38,5 +36,3 @@ private:
     std::size_t colonnes_;
     std::vector<Cellule> cellules_;
 };
-
-}

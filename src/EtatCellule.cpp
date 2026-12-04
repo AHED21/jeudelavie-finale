@@ -1,7 +1,5 @@
-#include "jdv/EtatCellule.hpp"
-#include "jdv/Regle.hpp"
-
-namespace jdv {
+#include "EtatCellule.hpp"
+#include "Regle.hpp"
 
 const EtatVivant& EtatVivant::instance() {
     static const EtatVivant etat;
@@ -21,6 +19,4 @@ const EtatCellule& EtatVivant::suivant(const Regle& regle, int voisinsVivants) c
 const EtatCellule& EtatMort::suivant(const Regle& regle, int voisinsVivants) const {
     if (regle.nait(voisinsVivants)) return EtatVivant::instance();
     return *this;
-}
-
 }

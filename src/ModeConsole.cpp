@@ -1,10 +1,8 @@
-#include "jdv/ModeConsole.hpp"
+#include "ModeConsole.hpp"
 
 #include <string>
 #include <utility>
 #include <vector>
-
-namespace jdv {
 
 namespace fs = std::filesystem;
 
@@ -57,6 +55,4 @@ void ModeConsole::executer(Jeu& jeu) {
     else
         journal_ << "Nombre maximal d'iterations atteint (" << jeu.iteration() << ").\n";
     journal_ << "Resultats dans : " << dossier_.string() << '\n';
-}
-
 }

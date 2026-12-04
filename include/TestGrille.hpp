@@ -2,12 +2,8 @@
 
 #include <cstddef>
 
-#include "jdv/Grille.hpp"
-#include "jdv/Regle.hpp"
-
-namespace jdv {
+#include "Grille.hpp"
+#include "Regle.hpp"
 
 // Vérifie qu'en partant de "initiale", on obtient "attendue" après "iterations" générations.
 bool verifierGrille(Grille initiale, const Grille& attendue, std::size_t iterations, const Regle& regle);
-
-}

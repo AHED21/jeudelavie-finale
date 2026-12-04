@@ -1,8 +1,6 @@
-#include "jdv/Grille.hpp"
+#include "Grille.hpp"
 
 #include <stdexcept>
-
-namespace jdv {
 
 Grille::Grille(std::size_t lignes, std::size_t colonnes) : lignes_(lignes), colonnes_(colonnes) {
     if (lignes == 0 || colonnes == 0)
@@ -63,6 +61,4 @@ bool Grille::operator==(const Grille& autre) const {
     for (std::size_t i = 0; i < cellules_.size(); ++i)
         if (cellules_[i].estVivante() != autre.cellules_[i].estVivante()) return false;
     return true;
-}
-
 }

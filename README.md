@@ -38,7 +38,7 @@ Les tests unitaires n'utilisent pas SFML : `make test` fonctionne même sans ell
 ## Organisation des fichiers
 
 ```
-include/jdv/   déclarations des classes (.hpp)
+include/       déclarations des classes (.hpp)
 src/           implémentation des classes (.cpp)
 tests/         tests unitaires
 exemples/      grilles de départ

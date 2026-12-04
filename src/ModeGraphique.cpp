@@ -1,12 +1,10 @@
-#include "jdv/ModeGraphique.hpp"
+#include "ModeGraphique.hpp"
 
 #include <algorithm>
 #include <stdexcept>
 #include <string>
 
-#include "jdv/VueGrille.hpp"
-
-namespace jdv {
+#include "VueGrille.hpp"
 
 namespace {
 using std::chrono::milliseconds;
@@ -84,6 +82,4 @@ void ModeGraphique::actualiserTitre(sf::RenderWindow& fenetre, const Jeu& jeu) c
     else if (estTermine(jeu)) titre += " - termine";
     else if (enPause_) titre += " - pause";
     fenetre.setTitle(titre);
-}
-
 }

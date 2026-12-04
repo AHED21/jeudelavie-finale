@@ -1,6 +1,4 @@
-#include "jdv/VueGrille.hpp"
-
-namespace jdv {
+#include "VueGrille.hpp"
 
 void VueGrille::actualiser(const Grille& grille, float marge) {
     carres_.clear();
@@ -20,6 +18,4 @@ void VueGrille::actualiser(const Grille& grille, float marge) {
 
 void VueGrille::draw(sf::RenderTarget& cible, sf::RenderStates etats) const {
     for (const sf::RectangleShape& carre : carres_) cible.draw(carre, etats);
-}
-
 }
