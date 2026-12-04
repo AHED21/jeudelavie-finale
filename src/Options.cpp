@@ -1,45 +1,66 @@
 #include "jdv/Options.hpp"
 
-#include <charconv>
+#include <sstream>
 #include <stdexcept>
 
 namespace jdv {
 
 namespace {
+// Convertit un texte en nombre entier, avec un message clair si ce n'est pas un nombre.
 std::size_t lireEntier(const std::string& texte, const std::string& option) {
-    std::size_t valeur = 0;
-    const char* fin = texte.data() + texte.size();
-    const auto resultat = std::from_chars(texte.data(), fin, valeur);
-    if (texte.empty() || resultat.ec != std::errc() || resultat.ptr != fin || valeur > 1'000'000)
+    std::istringstream flux(texte);
+    long long valeur = 0;
+
+    // 1) le texte doit commencer par un nombre
+    if (!(flux >> valeur)) throw std::invalid_argument(option + " attend un nombre entier");
+
+    // 2) il ne doit rien y avoir apres le nombre (refuse "12abc")
+    std::string reste;
+    if (flux >> reste) throw std::invalid_argument(option + " attend un nombre entier");
+
+    // 3) le nombre doit rester dans les limites acceptees
+    if (valeur < 0 || valeur > 1000000)
         throw std::invalid_argument(option + " attend un entier entre 0 et 1000000");
-    return valeur;
+
+    return static_cast<std::size_t>(valeur);
+}
+
+// Vrai si l'argument commence par "--" : c'est une option, pas un nom de fichier.
+bool estUneOption(const std::string& argument) {
+    return argument.size() >= 2 && argument[0] == '-' && argument[1] == '-';
 }
 }
 
 Options Options::analyser(const std::vector<std::string>& arguments) {
     Options options;
+
     for (std::size_t i = 0; i < arguments.size(); ++i) {
         const std::string& argument = arguments[i];
-        const auto valeur = [&]() -> const std::string& {
-            if (i + 1 >= arguments.size()) throw std::invalid_argument("valeur manquante apres " + argument);
-            return arguments[++i];
-        };
 
-        if (argument == "--aide") {
+        // Les options ci-dessous attendent une valeur juste apres elles.
+        if (argument == "--verifier" || argument == "--iterations" || argument == "--delai") {
+            if (i + 1 >= arguments.size())
+                throw std::invalid_argument("valeur manquante apres " + argument);
+
+            const std::string& valeur = arguments[i + 1];
+            ++i; // on saute la valeur au tour suivant
+
+            if (argument == "--verifier") {
+                options.mode = Mode::Verification;
+                options.fichierAttendu = valeur;
+            } else if (argument == "--iterations") {
+                options.iterations = lireEntier(valeur, argument);
+            } else {
+                options.delai = std::chrono::milliseconds(lireEntier(valeur, argument));
+            }
+        } else if (argument == "--aide") {
             options.mode = Mode::Aide;
             return options;
         } else if (argument == "--console") {
             options.mode = Mode::Console;
         } else if (argument == "--graphique") {
             options.mode = Mode::Graphique;
-        } else if (argument == "--verifier") {
-            options.mode = Mode::Verification;
-            options.fichierAttendu = valeur();
-        } else if (argument == "--iterations") {
-            options.iterations = lireEntier(valeur(), argument);
-        } else if (argument == "--delai") {
-            options.delai = std::chrono::milliseconds(lireEntier(valeur(), argument));
-        } else if (argument.rfind("--", 0) == 0) {
+        } else if (estUneOption(argument)) {
             throw std::invalid_argument("option inconnue : " + argument);
         } else if (options.fichierEntree.empty()) {
             options.fichierEntree = argument;
@@ -47,6 +68,7 @@ Options Options::analyser(const std::vector<std::string>& arguments) {
             throw std::invalid_argument("argument en trop : " + argument);
         }
     }
+
     if (options.fichierEntree.empty()) throw std::invalid_argument("fichier d'entree manquant");
     return options;
 }

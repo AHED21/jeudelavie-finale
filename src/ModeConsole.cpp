@@ -12,19 +12,19 @@ namespace {
 const std::string prefixe = "iteration_";
 const std::string suffixe = ".txt";
 
+// "iteration_0007.txt" : numero sur 4 chiffres pour que les fichiers se trient bien.
 std::string nomFichier(std::size_t iteration) {
     std::string numero = std::to_string(iteration);
     if (numero.size() < 4) numero.insert(0, 4 - numero.size(), '0');
     return prefixe + numero + suffixe;
 }
 
-// Vrai uniquement pour les fichiers que ce mode génère lui-même.
+// Vrai pour les fichiers "iteration_....txt" que ce mode a lui-meme generes.
 bool estUnResultat(const std::string& nom) {
-    if (nom.size() <= prefixe.size() + suffixe.size()) return false;
-    if (nom.compare(0, prefixe.size(), prefixe) != 0) return false;
-    if (nom.compare(nom.size() - suffixe.size(), suffixe.size(), suffixe) != 0) return false;
-    const std::string numero = nom.substr(prefixe.size(), nom.size() - prefixe.size() - suffixe.size());
-    return numero.find_first_not_of("0123456789") == std::string::npos;
+    const bool bonDebut = nom.find(prefixe) == 0;
+    const bool bonneFin = nom.size() > suffixe.size() &&
+                          nom.substr(nom.size() - suffixe.size()) == suffixe;
+    return bonDebut && bonneFin;
 }
 }
 

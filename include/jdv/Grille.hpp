@@ -11,7 +11,7 @@ namespace jdv {
 // Les cellules sont stockées ligne par ligne dans un tableau contigu.
 class Grille {
 public:
-    static constexpr std::size_t nombreMaxCellules = 25'000'000;
+    static constexpr std::size_t nombreMaxCellules = 25000000;
 
     // Lève std::invalid_argument si une dimension est nulle ou la grille trop grande.
     Grille(std::size_t lignes, std::size_t colonnes);

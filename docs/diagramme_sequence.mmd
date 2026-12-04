@@ -1,0 +1,39 @@
+sequenceDiagram
+    actor U as Utilisateur
+    participant M as main
+    participant O as Options
+    participant L as LecteurGrille
+    participant J as Jeu
+    participant MC as ModeConsole
+    participant G as Grille
+    participant C as Cellule
+    participant E as EtatCellule
+    participant R as Regle
+    participant W as EcrivainGrille
+
+    U->>M: lance le programme (fichier, options)
+    M->>O: analyser(arguments)
+    O-->>M: options
+    M->>L: lireFichier(chemin)
+    L-->>M: Grille
+    M->>J: Jeu(grille, RegleConway)
+    M->>MC: executer(jeu)
+    loop tant que iteration < iterationsMax et avancer() vaut true
+        MC->>J: avancer()
+        J->>G: evoluer(regle)
+        loop chaque cellule (phase 1 : preparer)
+            G->>G: compterVoisins(ligne, colonne)
+            G->>C: preparer(regle, voisinsVivants)
+            C->>E: suivant(regle, voisinsVivants)
+            E->>R: survit(v) ou nait(v)
+            R-->>E: bool
+            E-->>C: prochain etat
+        end
+        loop chaque cellule (phase 2 : appliquer)
+            G->>C: appliquer()
+        end
+        G-->>J: true si au moins une cellule a change
+        J-->>MC: true (ou false si l'automate est stable)
+        MC->>W: ecrireFichier(iteration_NNNN.txt, grille)
+    end
+    MC-->>U: message de fin et dossier de resultats

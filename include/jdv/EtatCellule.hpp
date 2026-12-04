@@ -9,8 +9,6 @@ class Regle;
 class EtatCellule {
 public:
     virtual ~EtatCellule() = default;
-    EtatCellule(const EtatCellule&) = delete;
-    EtatCellule& operator=(const EtatCellule&) = delete;
 
     virtual bool estVivant() const = 0;
     // Chaque état sait quelle question poser à la règle (pas de "if vivant").

@@ -9,22 +9,16 @@
 #include "jdv/Jeu.hpp"
 #include "jdv/LecteurGrille.hpp"
 #include "jdv/ModeConsole.hpp"
+#include "jdv/ModeGraphique.hpp"
 #include "jdv/Options.hpp"
 #include "jdv/TestGrille.hpp"
-#ifdef JDV_AVEC_SFML
-#include "jdv/ModeGraphique.hpp"
-#endif
 
 namespace {
-// Seul endroit qui construit les modes d'exécution concrets.
+// Seul endroit qui construit les modes d'execution concrets.
 std::unique_ptr<jdv::ModeExecution> creerMode(const jdv::Options& options) {
-    if (options.mode == jdv::Mode::Graphique) {
-#ifdef JDV_AVEC_SFML
+    if (options.mode == jdv::Mode::Graphique)
         return std::make_unique<jdv::ModeGraphique>(options.delai, options.iterations);
-#else
-        throw std::runtime_error("programme compile sans SFML : mode graphique indisponible");
-#endif
-    }
+
     return std::make_unique<jdv::ModeConsole>(jdv::ModeConsole::dossierPour(options.fichierEntree),
                                               options.iterations, std::cout);
 }
