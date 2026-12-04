@@ -1,0 +1,6 @@
+build/
+jeu_de_la_vie
+jeu_de_la_vie_console
+tests_jdv
+*.exe
+*_out/

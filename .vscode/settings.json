@@ -1,0 +1,40 @@
+{
+  // ---------------------------------------------------------------------
+  //  1. Masquer ce qui n'est pas du code : artefacts de compilation.
+  //     Ces fichiers sont regénérés par cmake, ils n'ont rien à faire
+  //     dans l'explorateur.
+  // ---------------------------------------------------------------------
+  "files.exclude": {
+    "**/build": true,
+    "**/*.o": true,
+    "**/*.obj": true,
+    "**/*.exe": true,
+    "**/*.dll": true,
+    "**/*.a": true,
+    "**/*_out": true
+  },
+
+  // ---------------------------------------------------------------------
+  //  2. Regrouper les fichiers secondaires sous leur fichier principal.
+  //     Les trois fichiers de configuration disparaissent sous README.md
+  //     et ne réapparaissent qu'en cliquant sur la flèche.
+  // ---------------------------------------------------------------------
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.expand": false,
+  "explorer.fileNesting.patterns": {
+    "README.md": "CMakeLists.txt, Makefile, .gitignore, *.code-workspace, LICENSE"
+  },
+
+  // ---------------------------------------------------------------------
+  //  3. Dossiers en premier, puis les groupes, puis les fichiers seuls.
+  // ---------------------------------------------------------------------
+  "explorer.sortOrder": "foldersNestsFiles",
+  "explorer.compactFolders": false,
+
+  // ---------------------------------------------------------------------
+  //  4. Confort C++ : les .hpp sont traités comme du C++.
+  // ---------------------------------------------------------------------
+  "files.associations": {
+    "*.hpp": "cpp"
+  }
+}

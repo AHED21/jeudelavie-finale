@@ -1,0 +1,62 @@
+mermaid
+classDiagram
+    class Etat {
+        <<abstraite>>
+        +estVivant()* bool
+    }
+    class EtatVivant {
+        +estVivant() bool
+    }
+    class EtatMort {
+        +estVivant() bool
+    }
+    class Cellule {
+        -unique_ptr~Etat~ etat
+        +estVivante() bool
+        +setEtat(unique_ptr~Etat~ e) void
+    }
+    class Grille {
+        -int lignes
+        -int colonnes
+        -vector~vector~Cellule~~ cellules
+        +compterVoisinesVivantes(int l, int c) int
+        +getCellule(int l, int c) Cellule&
+    }
+    class Regle {
+        <<abstraite>>
+        +calculerEtat(Cellule c, int voisines)* unique_ptr~Etat~
+    }
+    class RegleConway {
+        +calculerEtat(Cellule c, int voisines) unique_ptr~Etat~
+    }
+    class Affichage {
+        <<abstraite>>
+        +afficher(Grille g, int iteration)* void
+    }
+    class AffichageConsole {
+        +afficher(Grille g, int iteration) void
+    }
+    class AffichageGraphique {
+        +afficher(Grille g, int iteration) void
+    }
+    class Jeu {
+        -Grille grille
+        -unique_ptr~Regle~ regle
+        -unique_ptr~Affichage~ affichage
+        +chargerFichier(string chemin) void
+        +iterer() void
+        +lancer(int nbIterations) void
+    }
+ 
+    Etat <|-- EtatVivant
+    Etat <|-- EtatMort
+    Regle <|-- RegleConway
+    Affichage <|-- AffichageConsole
+    Affichage <|-- AffichageGraphique
+ 
+    Cellule "1" *-- "1" Etat
+    Grille "1" *-- "many" Cellule
+    Jeu "1" *-- "1" Grille
+    Jeu "1" *-- "1" Regle
+    Jeu "1" *-- "1" Affichage
+    Affichage ..> Grille : lit

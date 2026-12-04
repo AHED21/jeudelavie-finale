@@ -1,0 +1,18 @@
+flowchart TD
+    A([Début]) --> B[L'utilisateur lance le programme avec le chemin du fichier]
+    B --> C{Fichier lisible et format valide ?}
+    C -- non --> D[Afficher une erreur] --> Z([Fin])
+    C -- oui --> E[Lire la taille de la grille]
+    E --> F[Lire la matrice de 0 et de 1]
+    F --> G[Créer la Grille et les Cellules avec EtatVivant ou EtatMort]
+    G --> H{Mode choisi ?}
+    H -- console --> I[Créer AffichageConsole]
+    H -- graphique --> J[Créer AffichageGraphique]
+    I --> K[Afficher / écrire l'état courant]
+    J --> K
+    K --> L[Pour chaque cellule : compter les voisines vivantes]
+    L --> M[Appliquer la Regle pour calculer le nouvel état]
+    M --> N[Remplacer la grille par la nouvelle génération]
+    N --> O{La grille a changé et iteration < max ?}
+    O -- oui --> K
+    O -- non --> Z
