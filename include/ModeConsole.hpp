@@ -4,10 +4,8 @@
 #include <filesystem>
 #include <ostream>
 
-#include "jdv/EcrivainGrille.hpp"
-#include "jdv/ModeExecution.hpp"
-
-namespace jdv {
+#include "EcrivainGrille.hpp"
+#include "ModeExecution.hpp"
 
 // Écrit chaque itération dans un fichier du dossier <fichier_entree>_out.
 class ModeConsole final : public ModeExecution {
@@ -27,5 +25,3 @@ private:
     std::ostream& journal_;
     EcrivainGrille ecrivain_;
 };
-
-}

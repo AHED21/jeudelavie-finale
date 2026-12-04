@@ -1,14 +1,13 @@
-#include "jdv/Grille.hpp"
+#include "Grille.hpp"
 
 #include <stdexcept>
-
-namespace jdv {
 
 Grille::Grille(std::size_t lignes, std::size_t colonnes) : lignes_(lignes), colonnes_(colonnes) {
     if (lignes == 0 || colonnes == 0)
         throw std::invalid_argument("les dimensions de la grille doivent etre strictement positives");
-    // Division plutôt que multiplication : pas de dépassement d'entier possible.
-    if (lignes > nombreMaxCellules / colonnes)
+    // On verifie chaque dimension, puis le nombre total de cellules.
+    if (lignes > nombreMaxCellules || colonnes > nombreMaxCellules ||
+        lignes * colonnes > nombreMaxCellules)
         throw std::invalid_argument("grille trop grande");
     cellules_.resize(lignes * colonnes);
 }
@@ -62,6 +61,4 @@ bool Grille::operator==(const Grille& autre) const {
     for (std::size_t i = 0; i < cellules_.size(); ++i)
         if (cellules_[i].estVivante() != autre.cellules_[i].estVivante()) return false;
     return true;
-}
-
 }

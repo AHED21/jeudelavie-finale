@@ -4,9 +4,7 @@
 #include <istream>
 #include <stdexcept>
 
-#include "jdv/Grille.hpp"
-
-namespace jdv {
+#include "Grille.hpp"
 
 class ErreurFormat : public std::runtime_error {
 public:
@@ -19,5 +17,3 @@ public:
     Grille lire(std::istream& flux) const;
     Grille lireFichier(const std::filesystem::path& chemin) const;
 };
-
-}

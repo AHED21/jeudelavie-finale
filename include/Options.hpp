@@ -6,8 +6,6 @@
 #include <string>
 #include <vector>
 
-namespace jdv {
-
 enum class Mode { Console, Graphique, Verification, Aide };
 
 // Analyse de la ligne de commande.
@@ -22,5 +20,3 @@ struct Options {
     static Options analyser(const std::vector<std::string>& arguments);
     static std::string aide();
 };
-
-}

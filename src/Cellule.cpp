@@ -1,6 +1,4 @@
-#include "jdv/Cellule.hpp"
-
-namespace jdv {
+#include "Cellule.hpp"
 
 namespace {
 const EtatCellule& etatPour(bool vivante) {
@@ -24,6 +22,4 @@ bool Cellule::appliquer() {
     const bool change = prochain_ != etat_;
     etat_ = prochain_;
     return change;
-}
-
 }

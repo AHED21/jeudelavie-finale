@@ -1,52 +1,55 @@
-#include "jdv/ModeGraphique.hpp"
+#include "ModeGraphique.hpp"
 
-#include <algorithm>
+#include <optional>
 #include <stdexcept>
 #include <string>
 
-#include "jdv/VueGrille.hpp"
-
-namespace jdv {
+#include "VueGrille.hpp"
 
 namespace {
-using std::chrono::milliseconds;
-constexpr milliseconds delaiMin{10};
-constexpr milliseconds delaiMax{5000};
-constexpr float largeurMax = 1200.f;
-constexpr float hauteurMax = 800.f;
-constexpr float largeurSouhaitee = 640.f; // assez large pour lire le titre
-constexpr float pixelsParCellule = 20.f;
+const int delaiMin = 10;              // millisecondes entre deux generations
+const int delaiMax = 5000;
+const float pixelsParCellule = 20.f;  // taille d'une cellule a l'ecran
+const float largeurMax = 1200.f;      // la fenetre ne depasse pas cette taille
+const float hauteurMax = 800.f;
+const float marge = 0.05f;            // espace entre deux cellules
 }
 
-ModeGraphique::ModeGraphique(milliseconds delai, std::size_t iterationsMax)
-    : delai_(std::clamp(delai, delaiMin, delaiMax)), iterationsMax_(iterationsMax) {}
+ModeGraphique::ModeGraphique(std::chrono::milliseconds delai, std::size_t iterationsMax)
+    : delai_(delai), iterationsMax_(iterationsMax) {
+    if (delai_.count() < delaiMin) delai_ = std::chrono::milliseconds(delaiMin);
+    if (delai_.count() > delaiMax) delai_ = std::chrono::milliseconds(delaiMax);
+}
 
 void ModeGraphique::executer(Jeu& jeu) {
     const float colonnes = static_cast<float>(jeu.grille().colonnes());
     const float lignes = static_cast<float>(jeu.grille().lignes());
-    // Les petites grilles sont agrandies, les grandes sont réduites pour tenir à l'écran.
-    const float ideale = std::max(pixelsParCellule, largeurSouhaitee / colonnes);
-    const float echelle = std::min({ideale, largeurMax / colonnes, hauteurMax / lignes});
-    const unsigned largeur = static_cast<unsigned>(std::max(1.f, colonnes * echelle));
-    const unsigned hauteur = static_cast<unsigned>(std::max(1.f, lignes * echelle));
-    // Séparation d'un pixel entre cellules, seulement si elles sont assez grandes.
-    const float marge = echelle >= 4.f ? 1.f / echelle : 0.f;
 
-    sf::RenderWindow fenetre(sf::VideoMode(largeur, hauteur), "Jeu de la vie");
+    // Une cellule occupe 20 pixels, sauf si la fenetre devient trop grande.
+    float echelle = pixelsParCellule;
+    if (colonnes * echelle > largeurMax) echelle = largeurMax / colonnes;
+    if (lignes * echelle > hauteurMax) echelle = hauteurMax / lignes;
+
+    const unsigned largeur = static_cast<unsigned>(colonnes * echelle);
+    const unsigned hauteur = static_cast<unsigned>(lignes * echelle);
+
+    sf::RenderWindow fenetre(sf::VideoMode({largeur, hauteur}), "Jeu de la vie");
     if (!fenetre.isOpen()) throw std::runtime_error("impossible d'ouvrir la fenetre graphique");
     fenetre.setFramerateLimit(60);
-    fenetre.setView(sf::View(sf::FloatRect(0.f, 0.f, colonnes, lignes)));
+    // La vue fait correspondre une cellule a une unite : la grille remplit la fenetre.
+    fenetre.setView(sf::View(sf::FloatRect({0.f, 0.f}, {colonnes, lignes})));
 
     VueGrille vue;
     vue.actualiser(jeu.grille(), marge);
     sf::Clock horloge;
 
-    // La boucle reste réactive : on n'endort jamais le programme pendant tout le délai.
     while (fenetre.isOpen()) {
         traiterEvenements(fenetre);
         if (!fenetre.isOpen()) break;
 
-        if (!enPause_ && !estTermine(jeu) && horloge.getElapsedTime().asMilliseconds() >= delai_.count()) {
+        // On avance d'une generation seulement quand le delai est ecoule.
+        const bool delaiEcoule = horloge.getElapsedTime().asMilliseconds() >= delai_.count();
+        if (!enPause_ && !estTermine(jeu) && delaiEcoule) {
             if (jeu.avancer()) vue.actualiser(jeu.grille(), marge);
             horloge.restart();
         }
@@ -59,18 +62,28 @@ void ModeGraphique::executer(Jeu& jeu) {
 }
 
 void ModeGraphique::traiterEvenements(sf::RenderWindow& fenetre) {
-    sf::Event evenement;
-    while (fenetre.pollEvent(evenement)) {
-        if (evenement.type == sf::Event::Closed) fenetre.close();
-        else if (evenement.type == sf::Event::KeyPressed) traiterTouche(evenement.key.code, fenetre);
+    // Depuis SFML 3, pollEvent renvoie un evenement optionnel : vide s'il n'y en a plus.
+    while (const std::optional<sf::Event> evenement = fenetre.pollEvent()) {
+        if (evenement->is<sf::Event::Closed>()) {
+            fenetre.close();
+        } else if (const sf::Event::KeyPressed* touche = evenement->getIf<sf::Event::KeyPressed>()) {
+            traiterTouche(touche->code, fenetre);
+        }
     }
 }
 
 void ModeGraphique::traiterTouche(sf::Keyboard::Key touche, sf::RenderWindow& fenetre) {
-    if (touche == sf::Keyboard::Up) delai_ = std::max(delaiMin, delai_ / 2);
-    else if (touche == sf::Keyboard::Down) delai_ = std::min(delaiMax, delai_ * 2);
-    else if (touche == sf::Keyboard::Space) enPause_ = !enPause_;
-    else if (touche == sf::Keyboard::Escape) fenetre.close();
+    if (touche == sf::Keyboard::Key::Up) {
+        delai_ /= 2;
+        if (delai_.count() < delaiMin) delai_ = std::chrono::milliseconds(delaiMin);
+    } else if (touche == sf::Keyboard::Key::Down) {
+        delai_ *= 2;
+        if (delai_.count() > delaiMax) delai_ = std::chrono::milliseconds(delaiMax);
+    } else if (touche == sf::Keyboard::Key::Space) {
+        enPause_ = !enPause_;
+    } else if (touche == sf::Keyboard::Key::Escape) {
+        fenetre.close();
+    }
 }
 
 bool ModeGraphique::estTermine(const Jeu& jeu) const {
@@ -84,6 +97,4 @@ void ModeGraphique::actualiserTitre(sf::RenderWindow& fenetre, const Jeu& jeu) c
     else if (estTermine(jeu)) titre += " - termine";
     else if (enPause_) titre += " - pause";
     fenetre.setTitle(titre);
-}
-
 }

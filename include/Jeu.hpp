@@ -3,10 +3,8 @@
 #include <cstddef>
 #include <memory>
 
-#include "jdv/Grille.hpp"
-#include "jdv/Regle.hpp"
-
-namespace jdv {
+#include "Grille.hpp"
+#include "Regle.hpp"
 
 // Logique métier du jeu de la vie : ne connaît ni la console ni SFML.
 class Jeu {
@@ -28,5 +26,3 @@ private:
     std::size_t iteration_ = 0;
     bool stable_ = false;
 };
-
-}

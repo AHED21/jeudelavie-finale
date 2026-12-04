@@ -3,15 +3,13 @@
 #include <cstddef>
 #include <vector>
 
-#include "jdv/Cellule.hpp"
-
-namespace jdv {
+#include "Cellule.hpp"
 
 // Grille rectangulaire à bords fermés : hors de la grille, il n'y a pas de voisin.
 // Les cellules sont stockées ligne par ligne dans un tableau contigu.
 class Grille {
 public:
-    static constexpr std::size_t nombreMaxCellules = 25'000'000;
+    static constexpr std::size_t nombreMaxCellules = 25000000;
 
     // Lève std::invalid_argument si une dimension est nulle ou la grille trop grande.
     Grille(std::size_t lignes, std::size_t colonnes);
@@ -38,5 +36,3 @@ private:
     std::size_t colonnes_;
     std::vector<Cellule> cellules_;
 };
-
-}

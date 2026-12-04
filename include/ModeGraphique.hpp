@@ -4,9 +4,7 @@
 #include <chrono>
 #include <cstddef>
 
-#include "jdv/ModeExecution.hpp"
-
-namespace jdv {
+#include "ModeExecution.hpp"
 
 // Affichage SFML. Commandes : Haut = plus rapide, Bas = plus lent,
 // Espace = pause / reprise, Echap = quitter.
@@ -26,5 +24,3 @@ private:
     std::size_t iterationsMax_;
     bool enPause_ = false;
 };
-
-}

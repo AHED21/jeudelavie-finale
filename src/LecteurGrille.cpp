@@ -1,14 +1,11 @@
-#include "jdv/LecteurGrille.hpp"
+#include "LecteurGrille.hpp"
 
-#include <charconv>
 #include <fstream>
 #include <sstream>
 #include <string>
 
-namespace jdv {
-
 namespace {
-// Lit la prochaine ligne non vide et la découpe en mots.
+// Lit la prochaine ligne non vide et la decoupe en mots.
 bool ligneSuivante(std::istream& flux, std::istringstream& mots) {
     std::string ligne;
     while (std::getline(flux, ligne)) {
@@ -21,15 +18,12 @@ bool ligneSuivante(std::istream& flux, std::istringstream& mots) {
     return false;
 }
 
+// Lit un nombre de lignes ou de colonnes : un entier strictement positif.
 std::size_t lireDimension(std::istringstream& mots) {
-    std::string mot;
-    std::size_t valeur = 0;
-    if (mots >> mot) {
-        const char* fin = mot.data() + mot.size();
-        const auto resultat = std::from_chars(mot.data(), fin, valeur);
-        if (resultat.ec == std::errc() && resultat.ptr == fin && valeur > 0) return valeur;
-    }
-    throw ErreurFormat("premiere ligne invalide : attendu \"lignes colonnes\" (entiers positifs)");
+    long long valeur = 0;
+    if (!(mots >> valeur) || valeur <= 0)
+        throw ErreurFormat("premiere ligne invalide : attendu \"lignes colonnes\" (entiers positifs)");
+    return static_cast<std::size_t>(valeur);
 }
 
 Grille creerGrille(std::size_t lignes, std::size_t colonnes) {
@@ -72,6 +66,4 @@ Grille LecteurGrille::lireFichier(const std::filesystem::path& chemin) const {
     std::ifstream flux(chemin);
     if (!flux) throw std::runtime_error("impossible d'ouvrir : " + chemin.string());
     return lire(flux);
-}
-
 }
